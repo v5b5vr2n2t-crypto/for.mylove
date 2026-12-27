@@ -1,0 +1,456 @@
+c
+a
+c
+d
+a
+c
+c
+c
+b<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إلى سليمي ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2c1623 0%, #140a11 100%);
+      font-family: 'Tajawal', sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* خلفية النجوم */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--duration) infinite ease-in-out;
+      opacity: 0.3;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.3); }
+    }
+
+    /* زر التحكم في الصوت */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 182, 193, 0.3);
+      color: #ffdde1;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .music-btn.visible {
+      display: flex;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 117, 140, 0.3);
+      transform: scale(1.08);
+    }
+
+    /* شاشة الظرف */
+    .envelope-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .envelope-container.opened {
+      opacity: 0;
+      transform: scale(0.8) translateY(30px);
+      pointer-events: none;
+      display: none;
+    }
+
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      background: #fff5f7;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 117, 140, 0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-container:hover .envelope {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 100px solid #ffe0e6;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 2;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, #d9264d, #9e1432);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 15px rgba(158, 20, 50, 0.5);
+      animation: pulse 1.8s infinite;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      font-size: 24px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .open-hint {
+      margin-top: 22px;
+      font-size: 14px;
+      color: #f8cdd6;
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+      animation: fadeHint 2s infinite ease-in-out;
+    }
+
+    @keyframes fadeHint {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* بطاقة الرسالة */
+    .letter-card {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      width: 100%;
+      background: rgba(255, 248, 249, 0.96);
+      color: #3a1f28;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 117, 140, 0.18);
+      border: 1px solid rgba(255, 192, 203, 0.6);
+      display: none;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      line-height: 2.1;
+    }
+
+    .letter-card.visible {
+      display: block;
+    }
+
+    .letter-card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .letter-header span {
+      font-size: 32px;
+    }
+
+    .letter-body p {
+      font-size: 17px;
+      margin-bottom: 18px;
+      text-align: justify;
+      color: #4a2531;
+      font-weight: 500;
+    }
+
+    .letter-signature {
+      margin-top: 26px;
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #b51f43;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(181, 31, 67, 0.25);
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d9264d, #ff6b8b);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 38, 77, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(217, 38, 77, 0.5);
+    }
+
+    .btn-secondary {
+      background: #f5e1e6;
+      color: #9e1432;
+    }
+
+    .btn-secondary:hover {
+      background: #ebd0d7;
+    }
+
+    /* القلوب المتطايرة */
+    .floating-heart {
+      position: fixed;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 999;
+      animation: floatUp 3s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-180px) scale(1.6) rotate(15deg); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .letter-card {
+        padding: 28px 20px;
+      }
+      .letter-body p {
+        font-size: 15.5px;
+      }
+      .letter-signature {
+        font-size: 18.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نجوم الخلفية -->
+  <div class="stars" id="stars"></div>
+
+  <!-- زر تشغيل/كتم الموسيقى -->
+  <button class="music-btn" id="musicBtn" title="تشغيل/إيقاف الموسيقى">🔊</button>
+
+  <!-- عنصر الصوت: ضعي ملف الأغنية بجانب الصفحة باسم cas_song.mp3 -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="cas_song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- شاشة الظرف -->
+  <div class="envelope-container" id="envelopeContainer">
+    <div class="envelope">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">❤️</div>
+    </div>
+    <p class="open-hint">اضغط لفتح الرسالة</p>
+  </div>
+
+  <!-- بطاقة الرسالة -->
+  <div class="letter-card" id="letterCard">
+    <div class="letter-header">
+      <span>💌</span>
+    </div>
+    <div class="letter-body">
+      <p>مع قرب نهاية السنة، حبيت أقولك إنك من أجمل الحاجات اللي في حياتي، وإن مهما عدّت علينا أيام ومهما حصلت تفاصيل كتير، هيفضل وجودك من الحاجات اللي أنا ممتنة ليها من قلبي.</p>
+      <p>أتمنى تكون عارف قد إيه أنا بحبك وقد إيه إنت شخص مميز بالنسبالي وقد إيه بتمنى أشوفك دايمًا مبسوط وناجح ومرتاح، وإن كل حاجة نفسك فيها ربنا يحققهالك وأنا مش بس بحبك أنا بحب تفاصيل وجودك في حياتي بحب ضحكتك وكلامنا وهزارنا وحتى أبسط الحاجات اللي ممكن متاخدش بالك منها، وبحب الصدفه الي جمعتنا سوا وخلتني اتعرف عليك</p>
+      <p>وبتمنى السنة الجديدة تكون سنة حلوة عليك مليانة نجاح وراحة وفرح وأتمنى نعيش فيها لحظات كتير حلوة سوا ونكون أقرب لكل الحاجات اللي بنتمناها شكرًا إنك كنت جزء من أيامي وشكرًا على كل الحب اللي بتديهولي ويارب تكون كل سنينك الجاية مليانة خير وأكون أنا كمان جزء من الحاجات الحلوة اللي فيها.</p>
+    </div>
+    <div class="letter-signature">
+      بحبك، وكل سنة وإنت حبيبي وإلى أقرب الناس ليا سليمي ❤️
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="heartsBtn">أرسل لي قلباً ❤️</button>
+      <button class="btn btn-secondary" id="closeBtn">إغلاق الظرف</button>
+    </div>
+  </div>
+
+  <script>
+    // إنشاء النجوم
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+      starsContainer.appendChild(star);
+    }
+
+    const envelopeContainer = document.getElementById('envelopeContainer');
+    const letterCard = document.getElementById('letterCard');
+    const heartsBtn = document.getElementById('heartsBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+
+    let isPlaying = false;
+
+    // تشغيل نغمة هادئة كبديل لو لم يوجد ملف cas_song.mp3
+    let audioCtx = null;
+    function playFallbackMelody() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const notes = [261.63, 329.63, 392.00, 493.88];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0, now + idx * 0.45);
+          gain.gain.linearRampToValueAtTime(0.06, now + idx * 0.45 + 0.2);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.45 + 2.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.45);
+          osc.stop(now + idx * 0.45 + 2.5);
+        });
+      } catch (e) {}
+    }
+
+    function burstHearts(count = 15) {
+      const hearts = ['❤️', '💖', '💕', '💗', '✨'];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = `${Math.random() * 90 + 5}%`;
+          heart.style.bottom = `${Math.random() * 30 + 10}%`;
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 80);
+      }
+    }
+
+    // فتح الظرف
+    envelopeContainer.addEventListener('click', () => {
+      envelopeContainer.classList.add('opened');
+      letterCard.classList.add('visible');
+      musicBtn.classList.add('visible');
+
+      setTimeout(() => {
+        letterCard.classList.add('show');
+        burstHearts(18);
+      }, 50);
+
+      // تشغيل الصوت
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = '🔊';
+      }).catch(() => {
+        isPlaying = false;
+        musicBtn.textContent = '🔇';
+        playFallbackMelody();
+      });
+    });
+
+    // زر كتم/تشغيل الصوت
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = '🔇';
+      } else {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '🔊';
+        }).catch(() => {
+          playFallbackMelody();
+        });
+      }
+    });
+
+    // زر القلوب
+    heartsBtn.addEventListener('click', () => burstHearts(12));
+
+    // إعادة إغلاق الظرف
+    closeBtn.addEventListener('click', () => {
+      letterCard.classList.remove('show');
+      setTimeout(() => {
+        letterCard.classList.remove('visible');
+        envelopeContainer.classList.remove('opened');
+      }, 400);
+    });
+  </script>
+</body>
+</html>
+
+b
+a
+c
+b
